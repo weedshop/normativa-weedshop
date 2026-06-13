@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normativa Weed Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0f0a;
+    --dark: #111811;
+    --card: #141f14;
+    --card2: #1a271a;
+    --border: #1f3320;
+    --green-dim: #2d5c2d;
+    --green-mid: #3d8b3d;
+    --green: #4caf50;
+    --green-bright: #76d97e;
+    --green-neon: #a8ff6e;
+    --white: #f0f7f0;
+    --muted: #7aab7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 24px 60px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(76,175,80,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .leaf-bg {
+    position: absolute;
+    font-size: 180px;
+    opacity: .04;
+    user-select: none;
+    line-height: 1;
+  }
+  .leaf-bg.l1 { top: -20px; left: -30px; transform: rotate(-25deg); }
+  .leaf-bg.l2 { bottom: -30px; right: -20px; transform: rotate(15deg); }
+
+  .logo-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-neon);
+    background: rgba(168,255,110,.08);
+    border: 1px solid rgba(168,255,110,.25);
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span {
+    color: var(--green-neon);
+    text-shadow: 0 0 30px rgba(168,255,110,.4);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 36px;
+  }
+
+  /* ── TABS NAV ── */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,15,10,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    width: max-content;
+    min-width: 100%;
+    padding: 10px 0;
+  }
+
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .82rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+
+  .tab-btn:hover {
+    color: var(--white);
+    background: var(--card);
+    border-color: var(--border);
+  }
+
+  .tab-btn.active {
+    color: var(--green-neon);
+    background: rgba(168,255,110,.08);
+    border-color: rgba(168,255,110,.3);
+  }
+
+  .tab-icon { font-size: 1rem; }
+
+  /* ── MAIN CONTENT ── */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeUp .3s ease;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .section-title .icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px rgba(76,175,80,.5));
+  }
+
+  .section-title h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* ── CARDS ── */
+  .cards { display: grid; gap: 14px; }
+  .cards.two-col { grid-template-columns: 1fr 1fr; }
+
+  @media(max-width: 580px) {
+    .cards.two-col { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    transition: border-color .2s, transform .2s;
+  }
+
+  .card:hover {
+    border-color: var(--green-dim);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    color: var(--green);
+    background: rgba(76,175,80,.1);
+    border: 1px solid rgba(76,175,80,.2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--green-bright);
+  }
+
+  .card p, .card li {
+    font-size: .9rem;
+    color: #c5d9c5;
+    line-height: 1.65;
+  }
+
+  .card ul {
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .card li::before {
+    content: '▸ ';
+    color: var(--green);
+    font-size: .75rem;
+  }
+
+  /* ── HIGHLIGHT CARD ── */
+  .card.highlight {
+    background: rgba(168,255,110,.05);
+    border-color: rgba(168,255,110,.2);
+  }
+
+  .card.highlight h3 { color: var(--green-neon); }
+
+  /* ── WARN/EXPULSION CARDS ── */
+  .card.warn {
+    border-left: 3px solid #e8b84b;
+    background: rgba(232,184,75,.04);
+  }
+  .card.warn h3 { color: #e8b84b; }
+  .card.warn .card-num { color: #e8b84b; background: rgba(232,184,75,.1); border-color: rgba(232,184,75,.2); }
+
+  .card.danger {
+    border-left: 3px solid #e05454;
+    background: rgba(224,84,84,.04);
+  }
+  .card.danger h3 { color: #e05454; }
+  .card.danger .card-num { color: #e05454; background: rgba(224,84,84,.1); border-color: rgba(224,84,84,.2); }
+
+  /* ── SALARY TABLE ── */
+  .salary-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .rank-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .rank-card:hover { border-color: var(--green-dim); }
+
+  .rank-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--card2);
+  }
+
+  .rank-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--white);
+  }
+
+  .rank-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    padding: 2px 10px;
+    border-radius: 100px;
+    background: rgba(76,175,80,.12);
+    color: var(--green-bright);
+    border: 1px solid rgba(76,175,80,.2);
+  }
+
+  .rank-weeks {
+    font-size: .78rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .rank-chevron {
+    color: var(--muted);
+    transition: transform .25s;
+    font-size: .85rem;
+  }
+  .rank-card.open .rank-chevron { transform: rotate(90deg); }
+
+  .rank-levels {
+    display: none;
+    padding: 14px 20px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .rank-card.open .rank-levels { display: flex; }
+
+  .level-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.02);
+    font-size: .88rem;
+  }
+
+  .level-label { color: var(--muted); font-family: 'Space Mono', monospace; font-size: .78rem; }
+  .level-pay { color: var(--green-neon); font-weight: 700; font-family: 'Space Mono', monospace; }
+
+  /* ── PROMO NOTES ── */
+  .promo-note {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: rgba(168,255,110,.06);
+    border: 1px solid rgba(168,255,110,.18);
+    font-size: .88rem;
+    color: #c5d9c5;
+    display: flex;
+    gap: 10px;
+  }
+  .promo-note .ni { font-size: 1.1rem; flex-shrink: 0; }
+
+  /* ── PROGRESS BAR (sanctions) ── */
+  .progress-track {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 24px 0 8px;
+  }
+
+  .prog-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+
+  .prog-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .prog-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: .85rem;
+    position: relative;
+    z-index: 1;
+    border: 2px solid;
+  }
+
+  .prog-dot.aviso { background: rgba(232,184,75,.12); border-color: #e8b84b; color: #e8b84b; }
+  .prog-dot.warn  { background: rgba(255,140,0,.12);  border-color: #ff8c00; color: #ff8c00; }
+  .prog-dot.exp   { background: rgba(224,84,84,.12);  border-color: #e05454; color: #e05454; }
+
+  .prog-label { font-size: .72rem; color: var(--muted); line-height: 1.3; }
+
+  /* ── STEPS LIST ── */
+  .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--green-dim);
+    color: var(--green-neon);
+    font-family: 'Space Mono', monospace;
+    font-size: .78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step p { font-size: .9rem; color: #c5d9c5; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    font-size: .78rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="leaf-bg l1">🌿</div>
+  <div class="leaf-bg l2">🌿</div>
+  <div class="logo-badge">📋 Normativa Interna</div>
+  <h1>Weed<span> Shop</span></h1>
+  <p>Guía oficial de normas para el equipo. Léela, respétala y mantén el local funcionando al máximo nivel.</p>
+</div>
+
+<!-- NAV TABS -->
+<nav class="nav-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="show('fichaje')" id="tab-fichaje">
+      <span class="tab-icon">🕐</span> Fichaje
+    </button>
+    <button class="tab-btn" onclick="show('local')" id="tab-local">
+      <span class="tab-icon">🏪</span> Gestión del Local
+    </button>
+    <button class="tab-btn" onclick="show('horas')" id="tab-horas">
+      <span class="tab-icon">⏱️</span> Horas
+    </button>
+    <button class="tab-btn" onclick="show('ascensos')" id="tab-ascensos">
+      <span class="tab-icon">📈</span> Ascensos & Salarios
+    </button>
+    <button class="tab-btn" onclick="show('ausencias')" id="tab-ausencias">
+      <span class="tab-icon">📅</span> Ausencias
+    </button>
+    <button class="tab-btn" onclick="show('uniforme')" id="tab-uniforme">
+      <span class="tab-icon">👗</span> Uniforme
+    </button>
+    <button class="tab-btn" onclick="show('zonas')" id="tab-zonas">
+      <span class="tab-icon">🛡️</span> Zona Segura
+    </button>
+    <button class="tab-btn" onclick="show('servicio')" id="tab-servicio">
+      <span class="tab-icon">🔄</span> Servicio
+    </button>
+    <button class="tab-btn" onclick="show('sanciones')" id="tab-sanciones">
+      <span class="tab-icon">⚠️</span> Sanciones
+    </button>
+    <button class="tab-btn" onclick="show('anuncios')" id="tab-anuncios">
+      <span class="tab-icon">📢</span> Anuncios
+    </button>
+    <button class="tab-btn" onclick="show('vehiculos')" id="tab-vehiculos">
+      <span class="tab-icon">🚗</span> Vehículos
+    </button>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- FICHAJE -->
+  <section class="section active" id="fichaje">
+    <div class="section-title">
+      <span class="icon">🕐</span>
+      <h2>Fichaje Personal</h2>
+    </div>
+    <div class="cards">
+      <div class="card highlight">
+        <div class="card-header">
+          <span class="card-num">01</span>
+          <h3>Apertura del fichaje</h3>
+        </div>
+        <p>Al empezar tu turno, escribe un mensaje con tu hora de entrada en el canal de Discord <strong>ඞ｜FichajePersonal</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">02</span>
+          <h3>Duración mínima por fichaje</h3>
+        </div>
+        <p>Cada fichaje debe durar <strong>al menos 30 minutos</strong> para que sea contabilizado como válido.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">03</span>
+          <h3>Cierre del fichaje</h3>
+        </div>
+        <p>Al terminar tu turno, <strong>edita tu mensaje de entrada</strong> y añade la hora de salida. Sin este paso, las horas no se cuentan.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">04</span>
+          <h3>Fichajes adicionales en la semana</h3>
+        </div>
+        <p>A partir del <strong>segundo fichaje semanal</strong>, debes abrir un hilo en tu primer fichaje para crear tu carpeta de la semana.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTIÓN LOCAL -->
+  <section class="section" id="local">
+    <div class="section-title">
+      <span class="icon">🏪</span>
+      <h2>Gestión del Local</h2>
+    </div>
+    <div class="cards">
+      <div class="card highlight">
+        <div class="card-header">
+          <span class="card-num">01</span>
+          <h3>Apertura</h3>
+        </div>
+        <p>Al abrir, deja constancia de la hora en el canal <strong>ඞ｜AperturaLocal</strong> de Discord.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">02</span>
+          <h3>Mínimo semanal del local</h3>
+        </div>
+        <p>El local debe estar operativo un <strong>mínimo de 12 horas semanales</strong>. Quien abre es responsable de contribuir a cumplir ese requisito.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">03</span>
+          <h3>Cambio de responsable</h3>
+        </div>
+        <p>Si quien abrió debe irse antes del cierre, debe <strong>etiquetar a otra persona</strong> en el mensaje de apertura y anotar el cambio.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">04</span>
+          <h3>Cierre</h3>
+        </div>
+        <p>Al cerrar, <strong>edita el mismo mensaje de apertura</strong> añadiendo la hora de cierre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORAS -->
+  <section class="section" id="horas">
+    <div class="section-title">
+      <span class="icon">⏱️</span>
+      <h2>Horas de Trabajo</h2>
+    </div>
+    <div class="cards two-col">
+      <div class="card highlight">
+        <div class="card-header">
+          <span class="card-num">👤</span>
+          <h3>Empleados</h3>
+        </div>
+        <p>Mínimo <strong>5 horas semanales</strong> para mantener la participación activa y optar a incentivos del equipo.</p>
+      </div>
+      <div class="card highlight">
+        <div class="card-header">
+          <span class="card-num">👑</span>
+          <h3>Jefatura</h3>
+        </div>
+        <p>El equipo directivo debe sumar al menos <strong>5 horas semanales en conjunto</strong>, de las cuales el jefe debe aportar mínimo <strong>2 horas</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASCENSOS & SALARIOS -->
+  <section class="section" id="ascensos">
+    <div class="section-title">
+      <span class="icon">📈</span>
+      <h2>Ascensos & Salarios</h2>
+    </div>
+
+    <div class="salary-grid" id="salaryGrid"></div>
+
+    <hr class="divider">
+
+    <div class="cards two-col">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">⬆️</span>
+          <h3>Ascensos</h3>
+        </div>
+        <p>Se realizan <strong>cada semana</strong> si se completan mínimo <strong>7 horas en días distintos</strong>. No vale acumularlas todas en uno o dos días.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">⬇️</span>
+          <h3>Descensos</h3>
+        </div>
+        <p>Ocurren <strong>cada dos semanas</strong> si el empleado hizo menos de 5 horas durante ese periodo y <strong>no presentó ausencia justificada</strong>.</p>
+      </div>
+    </div>
+
+    <div class="promo-note">
+      <span class="ni">💡</span>
+      <span>El ascenso es un premio que hay que ganarse. No basta con las horas: tienes que demostrar compromiso, presencia y responsabilidad a lo largo de la semana.</span>
+    </div>
+  </section>
+
+  <!-- AUSENCIAS -->
+  <section class="section" id="ausencias">
+    <div class="section-title">
+      <span class="icon">📅</span>
+      <h2>Ausencias</h2>
+    </div>
+    <div class="cards">
+      <div class="card highlight">
+        <div class="card-header">
+          <span class="card-num">📣</span>
+          <h3>Notificación obligatoria</h3>
+        </div>
+        <p>Toda ausencia debe comunicarse con antelación en el canal <strong>◷｜Ausencias</strong> de Discord, indicando los días o el periodo completo.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">1–3d</span>
+          <h3>Ausencia parcial</h3>
+        </div>
+        <p>De 1 a 3 días. Especifica cada día concreto en el que no estarás disponible.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">≤2sem</span>
+          <h3>Ausencia total</h3>
+        </div>
+        <p>Hasta 2 semanas consecutivas. Informa con antelación y proporciona una razón válida si no podrás acceder al servidor.</p>
+      </div>
+      <div class="card danger">
+        <div class="card-header">
+          <span class="card-num">⛔</span>
+          <h3>Inactividad prolongada</h3>
+        </div>
+        <p>Superar <strong>2 semanas de inactividad sin justificar</strong> se considera renuncia involuntaria y conlleva la <strong>expulsión del equipo</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFORME -->
+  <section class="section" id="uniforme">
+    <div class="section-title">
+      <span class="icon">👗</span>
+      <h2>Uniforme</h2>
+    </div>
+    <div class="card highlight" style="margin-bottom:14px">
+      <div class="card-header">
+        <span class="card-num">📌</span>
+        <h3>Asignación</h3>
+      </div>
+      <p>Tras ser aceptado y recibir tu job oficial, dirígete al armario del local para colocarte el uniforme correspondiente.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-header">
+        <span class="card-num">📋</span>
+        <h3>Cómo ponerte el uniforme</h3>
+      </div>
+      <div class="steps" style="margin-top:10px">
+        <div class="step"><div class="step-num">1</div><p>Ve al <strong>vestuario</strong> del local.</p></div>
+        <div class="step"><div class="step-num">2</div><p>Selecciona <strong>"Importar atuendo"</strong>.</p></div>
+        <div class="step"><div class="step-num">3</div><p>Escribe el nombre con el que quieres guardar el uniforme.</p></div>
+        <div class="step"><div class="step-num">4</div><p>Introduce el <strong>código del uniforme</strong> (disponible en la categoría 👗・UNIFORMES de Discord).</p></div>
+        <div class="step"><div class="step-num">5</div><p>Ve a <strong>"Cambiar atuendo"</strong> y selecciona el guardado.</p></div>
+      </div>
+    </div>
+
+    <div class="card warn">
+      <div class="card-header">
+        <span class="card-num">⚠️</span>
+        <h3>Sanciones por incumplimiento</h3>
+      </div>
+      <ul>
+        <li>1.º y 2.º incumplimiento → Aviso verbal/documentado.</li>
+        <li>3.er incumplimiento → Warn oficial.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ZONA SEGURA -->
+  <section class="section" id="zonas">
+    <div class="section-title">
+      <span class="icon">🛡️</span>
+      <h2>Zona Segura</h2>
+    </div>
+    <div class="card highlight" style="margin-bottom:14px">
+      <div class="card-header">
+        <span class="card-num">📍</span>
+        <h3>Definición</h3>
+      </div>
+      <p>La zona segura comprende <strong>el local Weed Shop y su parking</strong>. En estas áreas rigen las siguientes normas de convivencia.</p>
+    </div>
+    <div class="cards">
+      <div class="card danger">
+        <div class="card-header">
+          <span class="card-num">🚫</span>
+          <h3>Roles agresivos</h3>
+        </div>
+        <p>Prohibido cualquier comportamiento o rol que implique agresividad, violencia física o amenazas, tanto entre empleados como hacia clientes.</p>
+      </div>
+      <div class="card danger">
+        <div class="card-header">
+          <span class="card-num">🚫</span>
+          <h3>Insultos y lenguaje inapropiado</h3>
+        </div>
+        <p>No se permite el uso de insultos, lenguaje ofensivo ni actitudes que alteren el ambiente de trabajo o de servicio.</p>
+      </div>
+      <div class="card danger">
+        <div class="card-header">
+          <span class="card-num">🚫</span>
+          <h3>Alteraciones del orden</h3>
+        </div>
+        <p>Cualquier acción que perturbe el orden y la tranquilidad del local, por parte de empleados o clientes, está estrictamente prohibida.</p>
+      </div>
+      <div class="card danger">
+        <div class="card-header">
+          <span class="card-num">🚫</span>
+          <h3>Máscaras</h3>
+        </div>
+        <p>El uso de máscaras dentro del local y la tienda está <strong>totalmente prohibido</strong>. Todos deben mantener el rostro visible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIO -->
+  <section class="section" id="servicio">
+    <div class="section-title">
+      <span class="icon">🔄</span>
+      <h2>Salir de Servicio</h2>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-header">
+        <span class="card-num">📋</span>
+        <h3>Procedimiento al terminar el turno</h3>
+      </div>
+      <div class="steps" style="margin-top:10px">
+        <div class="step"><div class="step-num">1</div><p><strong>Salir de servicio</strong> en el local mediante el sistema correspondiente.</p></div>
+        <div class="step"><div class="step-num">2</div><p><strong>Cerrar el fichaje</strong> en el canal de Discord con la hora exacta de salida.</p></div>
+        <div class="step"><div class="step-num">3</div><p><strong>Comprobar el cierre del local.</strong> Si sigue abierto, notifica a otro empleado para que se encargue.</p></div>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <div class="card-header">
+        <span class="card-num">💻</span>
+        <h3>Comando /doblejob</h3>
+      </div>
+      <p>Si olvidaste salir del job después de cerrar el fichaje, usa <strong>/doblejob</strong> en el juego (solo si tienes un trabajo asignado). Esto te dejará en estado de desempleado. Al volver a trabajar, ejecuta <strong>/doblejob</strong> de nuevo para recuperar el job.</p>
+    </div>
+  </section>
+
+  <!-- SANCIONES -->
+  <section class="section" id="sanciones">
+    <div class="section-title">
+      <span class="icon">⚠️</span>
+      <h2>Warns y Expulsiones</h2>
+    </div>
+
+    <div class="progress-track">
+      <div class="prog-step">
+        <div class="prog-dot aviso">3</div>
+        <div class="prog-label">Avisos → 1 Warn</div>
+      </div>
+      <div class="prog-step">
+        <div class="prog-dot warn">3</div>
+        <div class="prog-label">Warns → Expulsión</div>
+      </div>
+      <div class="prog-step">
+        <div class="prog-dot exp">💀</div>
+        <div class="prog-label">Expulsión definitiva</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="cards">
+      <div class="card warn">
+        <div class="card-header">
+          <span class="card-num">⚠️</span>
+          <h3>Acciones que generan aviso</h3>
+        </div>
+        <ul>
+          <li>No estar conectado a la radio durante el servicio.</li>
+          <li>Usar máscara sin pertenecer a seguridad.</li>
+          <li>Retirar más ítems del almacén de los permitidos.</li>
+          <li>Permanecer AFK durante el turno.</li>
+          <li>Estar fuera del local con el job activo sin justificación.</li>
+          <li>Regalar comida o productos sin autorización.</li>
+          <li>Aplicar descuentos no autorizados.</li>
+          <li>Faltar el respeto a compañeros o clientes.</li>
+          <li>Tener el job activo fuera del local realizando actividades ajenas al rol.</li>
+        </ul>
+      </div>
+      <div class="card danger">
+        <div class="card-header">
+          <span class="card-num">⛔</span>
+          <h3>Motivos de expulsión directa</h3>
+        </div>
+        <ul>
+          <li>No devolver la porra al terminar el turno o perderla más de 3 veces.</li>
+          <li>Inactividad prolongada sin justificación.</li>
+          <li>Prestar vehículos de empresa a personas ajenas al local.</li>
+          <li>"Farmear" horas en el fichaje sin trabajar realmente.</li>
+          <li>Acudir a zonas conflictivas o actividades ilegales con el job activo.</li>
+          <li>Portar armas u objetos ilegales durante el servicio.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANUNCIOS -->
+  <section class="section" id="anuncios">
+    <div class="section-title">
+      <span class="icon">📢</span>
+      <h2>Gestión de Anuncios</h2>
+    </div>
+    <div class="cards">
+      <div class="card highlight">
+        <div class="card-header">
+          <span class="card-num">📰</span>
+          <h3>Canal oficial</h3>
+        </div>
+        <p>Todos los anuncios se gestionan en la categoría <strong>📰・PUBLICIDAD</strong> de Discord.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">⏱️</span>
+          <h3>Frecuencia</h3>
+        </div>
+        <ul>
+          <li>Mínimo cada 15–30 minutos.</li>
+          <li>Máximo cada hora.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">📝</span>
+          <h3>Formato y comandos</h3>
+        </div>
+        <ul>
+          <li>Usa siempre <strong>/anuncionegocio</strong> para anuncios oficiales.</li>
+          <li>Puedes responder a <strong>/twt</strong> o <strong>/anon</strong> si preguntan por el local, pero siempre responde por <strong>/twt</strong>.</li>
+          <li>Nunca respondas a un <strong>/ayuda</strong>.</li>
+          <li>Puedes mencionar el local en el chat general de vez en cuando, sin llegar a hacer SPAM.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEHÍCULOS -->
+  <section class="section" id="vehiculos">
+    <div class="section-title">
+      <span class="icon">🚗</span>
+      <h2>Uso de Vehículos</h2>
+    </div>
+    <div class="cards">
+      <div class="card highlight">
+        <div class="card-header">
+          <span class="card-num">🔑</span>
+          <h3>Permiso de uso</h3>
+        </div>
+        <p>Solo se puede sacar un vehículo del garaje con <strong>permiso explícito de la jefatura</strong>, justificando una gestión urgente relacionada con el local. No se conceden permisos por motivos personales o recreativos.</p>
+      </div>
+      <div class="card danger">
+        <div class="card-header">
+          <span class="card-num">🚫</span>
+          <h3>Uso prohibido</h3>
+        </div>
+        <ul>
+          <li>Fines personales o actividades ajenas al servicio.</li>
+          <li>Desplazamientos innecesarios dentro o fuera de la ciudad.</li>
+          <li>Prestar el vehículo a personas ajenas al Weed Shop.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">✅</span>
+          <h3>Usos permitidos</h3>
+        </div>
+        <p>Exclusivamente para <strong>trayectos logísticos cortos</strong>, como ir al garaje más cercano o realizar tareas específicas asignadas por dirección.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Weed Shop · Normativa interna · Uso exclusivo del equipo
+</footer>
+
+<script>
+  // Salary data
+  const ranks = [
+    { name: "En Pruebas",   emoji: "🌱", weeks: "Semana 1",  levels: [{ l: "Nivel 1", pay: "6.000 €/h" }] },
+    { name: "Novato",       emoji: "🌿", weeks: "2 semanas", levels: [{ l: "Nivel 1", pay: "6.450 €/h" }, { l: "Nivel 2", pay: "6.900 €/h" }] },
+    { name: "Principiante", emoji: "🍃", weeks: "3 semanas", levels: [{ l: "Nivel 1", pay: "7.350 €/h" }, { l: "Nivel 2", pay: "7.800 €/h" }, { l: "Nivel 3", pay: "8.250 €/h" }] },
+    { name: "Avanzado",     emoji: "🌲", weeks: "4 semanas", levels: [{ l: "Nivel 1", pay: "8.700 €/h" }, { l: "Nivel 2", pay: "9.150 €/h" }, { l: "Nivel 3", pay: "9.600 €/h" }, { l: "Nivel 4", pay: "10.050 €/h" }] },
+    { name: "Experto",      emoji: "⭐", weeks: "5 semanas", levels: [{ l: "Nivel 1", pay: "10.500 €/h" }, { l: "Nivel 2", pay: "10.950 €/h" }, { l: "Nivel 3", pay: "11.400 €/h" }, { l: "Nivel 4", pay: "11.850 €/h" }, { l: "Nivel 5", pay: "12.300 €/h" }] },
+    { name: "Encargado",    emoji: "👑", weeks: "6 semanas", levels: [{ l: "Nivel 1", pay: "12.750 €/h" }, { l: "Nivel 2", pay: "13.200 €/h" }, { l: "Nivel 3", pay: "13.650 €/h" }, { l: "Nivel 4", pay: "14.100 €/h" }, { l: "Nivel 5", pay: "14.550 €/h" }, { l: "Nivel 6", pay: "15.000 €/h" }] },
+  ];
+
+  const grid = document.getElementById('salaryGrid');
+  ranks.forEach((rank, i) => {
+    const card = document.createElement('div');
+    card.className = 'rank-card';
+    card.innerHTML = `
+      <div class="rank-header" onclick="toggleRank(this)">
+        <div class="rank-name">
+          <span>${rank.emoji}</span>
+          <span>${rank.name}</span>
+          <span class="rank-badge">${rank.levels.length} nivel${rank.levels.length > 1 ? 'es' : ''}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="rank-weeks">${rank.weeks}</span>
+          <span class="rank-chevron">▶</span>
+        </div>
+      </div>
+      <div class="rank-levels">
+        ${rank.levels.map(lv => `
+          <div class="level-row">
+            <span class="level-label">${lv.l}</span>
+            <span class="level-pay">${lv.pay}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  function toggleRank(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+</script>
+</body>
+</html>
